@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Resilient Asymptotic W-MSR Multi-Agent Consensus Under Adaptive Equivocating Byzantine Attacks and Sharpness Against Minimum Degree 2f"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    of operational multi-step Weighted-Mean-Subsequence-Reduced (W-MSR) resilient consensus
+    (LeBlanc, Zhang, Koutsoukos, and Sundaram, IEEE JSAC 2013) for decentralized multi-agent
+    swarms: under (2f + 1)-robustness, for every initial real state vector and every adaptive,
+    time-varying, recipient-equivocating f-Byzantine attack schedule, all honest agents remain
+    inside their initial convex hull for all t >= 0 and converge asymptotically as t -> infinity
+    to exact consensus; conversely, minimum degree 2f alone fails consensus even with zero
+    attackers via an explicit 2*K_(2f+1) persistent split witness.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["cs.MA", "cs.CR", "eess.SY"]
+  msc2020: ["93A14", "68M14", "05C40"]
+
+sources:
+  - title: "Resilient Asymptotic Consensus in Robust Networks"
+    authors:
+      - "Heath J. LeBlanc"
+      - "Haotian Zhang"
+      - "Xenofon Koutsoukos"
+      - "Shreyas Sundaram"
+    id: "https://doi.org/10.1109/JSAC.2013.130413"
+    type: "paper"
+    location: "IEEE Journal on Selected Areas in Communications, Vol. 31, No. 4, pp. 766-781, 2013"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Formalizes the operational sorted-list f-trimmed discrete-time W-MSR multi-step asymptotic convergence theorem under time-varying equivocating f-Byzantine adversaries and proves degree-2f insufficiency."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of resilient_asymptotic_wmsr_consensus_and_degree_insufficiency
+    using zero sorry, zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Clean-Room Sol operational specification audit (rejecting 1-step and stipulated drafts)
+        followed by multi-step band-contraction invariant synthesis and mutation audit in Lean 4.37.1.
+      cost:
+        wall_time: "1.5 hours"
+        spend_usd: "subscription-based"
+        hardware: "Linux home-core worker + Linux 64 GB comparator worker"
+      prompting_notes: "Proved finite-horizon geometric contraction of the honest extremal band across |V \ B| rounds using (2f + 1)-robustness out-neighbor witnesses."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "Models discrete-time synchronous W-MSR with explicit insertion-sorted neighbor message lists and recipient-dependent equivocating Byzantine messages."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via live Clean-Room Sol blind specification audit, 100% mutation kill rate, and 3-kernel lake comparator."
+
+alignment:
+  namespace: "OperationalByzantineWMSR"
+  statements:
+    - source: "Asymptotic W-MSR consensus under (2f + 1)-robustness against adaptive equivocating f-Byzantine attacks and insufficiency of min-degree 2f"
+      lean: "OperationalByzantineWMSR.resilient_asymptotic_wmsr_consensus_and_degree_insufficiency"
+      module: "Solution"
+      status: "proved"
+      note: "Proves both safety + asymptotic epsilon-consensus for all t >= T and an explicit 4f+2 graph of min-degree 2f with permanent disagreement 1."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers."

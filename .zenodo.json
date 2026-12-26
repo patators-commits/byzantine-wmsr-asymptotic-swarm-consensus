@@ -1,0 +1,33 @@
+{
+  "title": "Resilient Asymptotic W-MSR Multi-Agent Consensus Under Adaptive Equivocating Byzantine Attacks and Sharpness Against Minimum Degree 2f",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of the LeBlanc-Zhang-Koutsoukos-Sundaram resilient asymptotic W-MSR consensus theorem for multi-agent swarms under adaptive time-varying equivocating f-Byzantine attacks on (2f + 1)-robust networks, together with constructive sharpness showing minimum vertex degree 2f fails asymptotic consensus even with zero compromised agents.</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "AI swarm security",
+    "Byzantine consensus",
+    "W-MSR",
+    "network robustness",
+    "multi-agent systems"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/byzantine-wmsr-asymptotic-swarm-consensus",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
