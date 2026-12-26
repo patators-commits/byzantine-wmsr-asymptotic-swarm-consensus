@@ -1,6 +1,7 @@
 module
 
 public import ByzantineWmsrSwarmConsensus.Defs
+public import Mathlib.Data.List.Sort
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Tactic
 
@@ -119,10 +120,10 @@ lemma ranks (f : ℕ) (s : ℝ) (xs : List ℝ) :
       (l.orderedInsert (· ≤ ·) y).Perm (y :: l) ∧
       (l.orderedInsert (· ≤ ·) y).Pairwise (· ≤ ·) := by
     induction l with
-    | nil => simp [List.orderedInsert]
+    | nil => simp [List.orderedInsert_nil]
     | cons z l ih =>
       obtain ⟨hz, ht⟩ := List.pairwise_cons.mp hl
-      rw [List.orderedInsert]
+      rw [List.orderedInsert_cons]
       split
       · rename_i hy
         refine ⟨.refl _, List.pairwise_cons.mpr ⟨?_, hl⟩⟩
@@ -142,9 +143,9 @@ lemma ranks (f : ℕ) (s : ℝ) (xs : List ℝ) :
       (l.insertionSort (· ≤ ·)).Perm l ∧
       (l.insertionSort (· ≤ ·)).Pairwise (· ≤ ·) := by
     induction l with
-    | nil => simp [List.insertionSort]
+    | nil => simp [List.insertionSort_nil]
     | cons y l ih =>
-      rw [List.insertionSort]
+      rw [List.insertionSort_cons]
       obtain ⟨hp, hs⟩ := ins y _ ih.2
       exact ⟨hp.trans (ih.1.cons y), hs⟩
   obtain ⟨hp, hs⟩ := sort xs
